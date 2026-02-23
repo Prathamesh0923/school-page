@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daffodils English Medium School Junction</title>
+    <meta name="description" content="Daffodils English Medium School, Anandnagar Junction, Indapur - Nurturing inquisitive minds and compassionate hearts since establishment.">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Non-blocking font loading -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <style>
+        /* Critical inline CSS for instant render */
+        body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#fff}
+        .navbar{position:fixed;top:0;left:0;width:100%;z-index:1000;padding:16px 0;background:transparent}
+        .hero{min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0F172A}
+        .page-loader{position:fixed;inset:0;background:#fff;z-index:9999;display:flex;align-items:center;justify-content:center}
+        .page-loader.hidden{opacity:0;pointer-events:none;transition:opacity .3s}
+        .spinner{width:40px;height:40px;border:3px solid #E8F5E9;border-top-color:#2E7D32;border-radius:50%;animation:spin .6s linear infinite}
+        @keyframes spin{to{transform:rotate(360deg)}}
+    </style>
+</head>
+<body>
+    <!-- LOADER -->
+    <div class="page-loader" id="loader"><div class="spinner"></div></div>
+
+    <!-- ========== NAVBAR ========== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo" data-link>
+                <div class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 20h10M12 20V10M12 10C12 10 8 6 8 3c0 2.5 4 7 4 7zM12 10c0 0 4-4 4-7 0 2.5-4 7-4 7z"/><path d="M12 10c-3 0-5-3-5-5 1.5 1 5 5 5 5zM12 10c3 0 5-3 5-5-1.5 1-5 5-5 5z"/></svg>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-name">Daffodils</span>
+                    <span class="logo-sub">English Medium School</span>
+                </div>
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link active" data-link>Home</a></li>
+                <li class="nav-dropdown">
+                    <a href="#about" class="nav-link" data-link>About <svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 4l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#about" data-link>About School</a></li>
+                        <li><a href="#trustee-message" data-link>Trustee Message</a></li>
+                        <li><a href="#principal-message" data-link>Principal Message</a></li>
+                        <li><a href="#vision-mission" data-link>Vision &amp; Mission</a></li>
+                    </ul>
+                </li>
+                <li><a href="#academics" class="nav-link" data-link>Academics</a></li>
+                <li class="nav-dropdown">
+                    <a href="#infrastructure" class="nav-link" data-link>Infrastructure <svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 4l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#infrastructure" data-link>Overview</a></li>
+                        <li><a href="#classrooms" data-link>Classrooms</a></li>
+                        <li><a href="#grounds" data-link>Grounds</a></li>
+                    </ul>
+                </li>
+                <li><a href="#activities" class="nav-link" data-link>Activities</a></li>
+                <li><a href="#achievements" class="nav-link" data-link>Achievements</a></li>
+                <li><a href="#contact" class="nav-link" data-link>Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="#admission" class="nav-cta" data-link>Apply Now</a>
+                <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+    <div class="nav-overlay" id="navOverlay"></div>
+
+    <!-- ========== PAGE CONTENT (SPA Router renders here) ========== -->
+    <main id="app"></main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-col footer-about">
+                        <a href="#home" class="footer-logo" data-link>
+                            <div class="logo-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 20h10M12 20V10M12 10C12 10 8 6 8 3c0 2.5 4 7 4 7zM12 10c0 0 4-4 4-7 0 2.5-4 7-4 7z"/><path d="M12 10c-3 0-5-3-5-5 1.5 1 5 5 5 5zM12 10c3 0 5-3 5-5-1.5 1-5 5-5 5z"/></svg>
+                            </div>
+                            <div class="logo-text">
+                                <span class="logo-name">Daffodils</span>
+                                <span class="logo-sub">English Medium School</span>
+                            </div>
+                        </a>
+                        <p>Nurturing inquisitive minds and compassionate hearts. Where curiosity blooms and values take root.</p>
+                        <div class="footer-social">
+                            <a href="#" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+                            <a href="#" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg></a>
+                            <a href="#" aria-label="YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23 9.71a8.5 8.5 0 00-.91-4.13 2.92 2.92 0 00-1.72-1A78.4 78.4 0 0012 4.27a78.5 78.5 0 00-8.34.3 2.87 2.87 0 00-1.46.74c-.9.83-1 2.25-1.1 3.45a48.3 48.3 0 000 6.48 9.4 9.4 0 00.3 2 3.14 3.14 0 00.71 1.36 2.86 2.86 0 001.49.78A45.2 45.2 0 0012 19.73a45.2 45.2 0 008.35-.37 2.86 2.86 0 001.49-.78 2.93 2.93 0 00.71-1.07 8.5 8.5 0 00.56-3.06c.06-2.2.06-3.72-.11-4.74zM9.74 14.85V8.66l5.92 3.11c-1.98 1.03-3.97 2.07-5.92 3.08z"/></svg></a>
+                            <a href="https://wa.me/" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+                        </div>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Quick Links</h4>
+                        <ul class="footer-links">
+                            <li><a href="#about" data-link>About Us</a></li>
+                            <li><a href="#academics" data-link>Academics</a></li>
+                            <li><a href="#infrastructure" data-link>Infrastructure</a></li>
+                            <li><a href="#activities" data-link>Activities</a></li>
+                            <li><a href="#achievements" data-link>Achievements</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Important</h4>
+                        <ul class="footer-links">
+                            <li><a href="#admission" data-link>Admissions</a></li>
+                            <li><a href="#trustee-message" data-link>Trustee Message</a></li>
+                            <li><a href="#principal-message" data-link>Principal Message</a></li>
+                            <li><a href="#vision-mission" data-link>Vision &amp; Mission</a></li>
+                            <li><a href="#contact" data-link>Contact Us</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Contact Info</h4>
+                        <ul class="footer-contact">
+                            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Anandnagar Junction, Indapur,<br>Pune, Maharashtra 413114</span></li>
+                            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg><span>+91 XXXXX XXXXX</span></li>
+                            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span>info@spssdaffodils.org</span></li>
+                            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>Mon - Sat: 8AM - 3PM</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2025 Daffodils English Medium School Junction. All Rights Reserved.</p>
+                    <p class="footer-credit">Managed by Shri Pandurang Shikshan Prasarak Sanstha</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+    </button>
+
+    <!-- Load fonts async -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"></noscript>
+
+    <!-- EmailJS SDK (lightweight 4kb) -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
+
+    <script src="js/pages.js" defer></script>
+    <script src="js/router.js" defer></script>
+</body>
+</html>
